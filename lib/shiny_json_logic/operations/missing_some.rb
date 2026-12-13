@@ -21,8 +21,14 @@ module ShinyJsonLogic
         current_data = scope_stack.last
         return keys unless current_data.is_a?(Hash) && rules.is_a?(Array)
 
-        present = keys.select { |key| present?(current_data, key) }
-        present.size >= min_required ? [] : keys - present
+        missing = []
+        i = 0
+        n = keys.size
+        while i < n
+          missing << keys[i] unless Utils::HashFetch.present?(current_data, keys[i])
+          i += 1
+        end
+        n - missing.size >= min_required ? [] : missing
       end
     end
   end

@@ -422,6 +422,16 @@ RSpec.describe ShinyJsonLogic do
       rule = { "missing_some" => [1, ["user.name"]] }
       expect(described_class.apply(rule, { user: { name: "Ann" } })).to eq([])
     end
+
+    it "takes only canonical, non-negative array indexes" do
+      rule = { "missing" => ["tags.01", "tags.-1", "tags.+1", "tags. 1", "tags.x", "tags.0"] }
+      expect(described_class.apply(rule, data)).to eq(["tags.01", "tags.-1", "tags.+1", "tags. 1", "tags.x"])
+    end
+
+    it "finds integer keys of Ruby hashes" do
+      expect(described_class.apply({ "missing" => ["1", "2"] }, { 1 => "x" })).to eq(["2"])
+      expect(described_class.apply({ "missing" => ["a.1", "a.01"] }, { "a" => { 1 => "x" } })).to eq(["a.01"])
+    end
   end
 
   describe "substr with a negative length" do
