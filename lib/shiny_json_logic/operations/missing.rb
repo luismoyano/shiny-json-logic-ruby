@@ -2,6 +2,7 @@
 
 require "shiny_json_logic/truthy"
 require "shiny_json_logic/operations/base"
+require "shiny_json_logic/utils/hash_fetch"
 
 module ShinyJsonLogic
   module Operations
@@ -29,34 +30,15 @@ module ShinyJsonLogic
         current_data = scope_stack.last
         return keys unless current_data.is_a?(Hash)
 
-        existing = {}
-        deep_keys(current_data, nil, existing)
-
         result = []
         i = 0
         n = keys.size
         while i < n
-          result << keys[i] unless existing.key?(keys[i])
+          result << keys[i] unless Utils::HashFetch.present?(current_data, keys[i])
           i += 1
         end
         result
       end
-
-      def self.deep_keys(hash, prefix, acc)
-        return unless hash.is_a?(Hash)
-
-        hash.each do |key, val|
-          key_s = key.to_s
-          full_key = prefix ? "#{prefix}.#{key_s}" : key_s
-          if val.is_a?(Hash)
-            deep_keys(val, full_key, acc)
-          else
-            acc[full_key] = true
-          end
-        end
-      end
-
-      private_class_method :deep_keys
     end
   end
 end
