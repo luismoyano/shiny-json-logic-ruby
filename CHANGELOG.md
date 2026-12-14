@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
-## [Unreleased]
+## [0.3.7] - 2026-12-14
 ### Fixed
 - `missing` and `missing_some` now resolve dotted keys and array indexes (`"user.name"`, `"tags.1"`) like `var`. `missing_some` only checked top-level keys, and `missing` reported keys holding an object or array as missing.
 - `substr` returns `""` when a negative length removes the whole rest of the string, instead of wrapping around (`["jsonlogic", 0, -10]` gave `"jsonlogi"`).
